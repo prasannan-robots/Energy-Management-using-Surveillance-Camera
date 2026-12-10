@@ -708,8 +708,8 @@ static esp_err_t index_handler(httpd_req_t *req) {
     return httpd_resp_send_500(req);
   }
 }
-const char *ssid1 = "natarajanv";
-const char *password1 = "prasanna@05";
+const char *ssid1 = "";  // unused
+const char *password1 = "";  // unused
 
 void startCameraServer() {
 

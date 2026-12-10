@@ -1,6 +1,7 @@
 // #endif
 #include "esp_camera.h"
 #include <WiFi.h>
+#include "secrets.h"  // WiFi + MQTT credentials (gitignored; see secrets.example.h)
 // WARNING!!! PSRAM IC required for UXGA resolution and high JPEG quality
 //            Ensure ESP32 Wrover Module or other board with PSRAM is selected
 //            Partial images will be transmitted if image exceeds buffer size
@@ -48,11 +49,11 @@
 // ===========================
 // Enter your WiFi credentials
 // ===========================
-const char *ssid = "natarajanv";
-const char *password = "prasanna@05";
-const char* mqtt_server = "a7cb0fef114e49ce9263c516dd6f7e61.s1.eu.hivemq.cloud"; // replace with your HiveMQ Cluster URL
-const char* mqtt_username = "ESP32Client"; // replace with your Username
-const char* mqtt_password = "Summathan1"; // replace with your Password
+const char *ssid = WIFI_SSID;
+const char *password = WIFI_PASSWORD;
+const char* mqtt_server = MQTT_SERVER;
+const char* mqtt_username = MQTT_USERNAME;
+const char* mqtt_password = MQTT_PASSWORD;
 const int mqtt_port = 8883;
 uint8_t *snapshot_buf; //points to the output of the capture
 SemaphoreHandle_t fb_mutex = NULL;
